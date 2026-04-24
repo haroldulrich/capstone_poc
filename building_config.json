@@ -1,0 +1,26 @@
+{
+  "name": "my-test-house",
+  "n_floors": 1,
+  "floors": [
+    {
+      "floor_index": 0,
+      "label": "main-floor-1",
+      "height": 2.8,
+      "rooms": [
+        {
+          "id": "tv-room",
+          "source": "_mesh_from_images_output/room_design.ply",
+          "legend": "_mesh_from_images_output/room_legend.json",
+          "position": [
+            0.0,
+            0.0
+          ],
+          "rotation_deg": 0.0,
+          "label": "tv-room"
+        }
+      ],
+      "connections": []
+    }
+  ],
+  "vertical_connections": []
+}

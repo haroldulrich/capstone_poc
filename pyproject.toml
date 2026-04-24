@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["full: run real reconstructions (opt-in via -m full)"]
+addopts = "-m 'not full'"

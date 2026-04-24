@@ -1,0 +1,66 @@
+# ============================================================
+# 3D Architectural Reconstruction -- Default Pipeline Deps
+# ============================================================
+# Platform: macOS Apple Silicon (M2+, 16GB)
+# Python:   3.10+ (main env), 3.13+ (SHARP env)
+# ============================================================
+
+# ----------------------------------------------------------
+# System Requirements (install before pip packages)
+# ----------------------------------------------------------
+#
+# Homebrew (https://brew.sh):
+#   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+#
+# Conda (for environment management):
+#   brew install miniconda
+#   conda init zsh
+#
+
+# ----------------------------------------------------------
+# Core
+# ----------------------------------------------------------
+numpy
+scipy
+opencv-python          # cv2 -- video I/O, feature detection, geometric estimation
+trimesh                # mesh I/O, convex hull, primitive creation, export
+shapely                # 2D polygon set ops -- union, buffer, difference (walls + openings)
+mapbox-earcut          # triangulation engine for trimesh.creation.extrude_polygon
+plyfile                # PLY read/write, including Gaussian-splat fields
+open3d                 # Poisson meshing, ICP, voxel downsampling
+scikit-image           # marching cubes for voxel grid -> mesh
+matplotlib             # debug / visualization plots
+rtree                  # spatial indexing (libspatialindex)
+Pillow                 # image loading
+
+# ----------------------------------------------------------
+# SHARP (separate conda env: sharp3d, Python 3.13)
+# ----------------------------------------------------------
+# pip install torch torchvision torchaudio
+# pip install git+https://github.com/apple/ml-sharp.git
+
+# ----------------------------------------------------------
+# Testing
+# ----------------------------------------------------------
+pytest
+
+# ----------------------------------------------------------
+# Environment Quick Setup
+# ----------------------------------------------------------
+#
+# Main env (pipeline core + assembly):
+#   conda create -n recon3d python=3.10 -y
+#   conda activate recon3d
+#   pip install -r requirements.txt
+#
+# SHARP env (separate -- needs Python 3.13):
+#   conda create -n sharp3d python=3.13 -y
+#   conda activate sharp3d
+#   pip install torch torchvision torchaudio
+#   pip install git+https://github.com/apple/ml-sharp.git
+#
+# Or install everything into one env if your Python is 3.13+:
+#   pip install -r requirements.txt
+#   pip install torch torchvision torchaudio
+#   pip install git+https://github.com/apple/ml-sharp.git
+#
